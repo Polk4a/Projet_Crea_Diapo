@@ -44,7 +44,7 @@
 %    (deux passes de pdflatex au minimum : sommaire, décor TikZ de chaque page)
 %  - Fichiers du projet : main.tex (gabarit et ordre des parties), un fichier par partie
 %    (chap_idee, chap_fonctionnement, chap_marche, chap_concurrence, chap_marketing, chap_finances,
-%    chap_france, etude, chap_swot, chap_quanti, conclusion), sources.bib, guillotime.sty et
+%    chap_france, chap_organisation, chap_pi, etude, chap_swot, chap_quanti, conclusion), sources.bib, guillotime.sty et
 %    images/. questionnaire.tex est un document A4 autonome (pdflatex questionnaire), à imprimer
 %    ou à recopier dans un formulaire en ligne : ses numéros de question sont ceux de chap_quanti.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -172,7 +172,7 @@
 %%%%% Sommaire : numéros rouges, pas de sous-parties %%%%%
 \setbeamertemplate{section in toc}{%
   \leavevmode\strut\textcolor{insarouge}{\bfseries\inserttocsectionnumber.}\hspace{0.6em}\inserttocsection\strut\par\vspace{-0.85em}}
-\setbeamerfont{section in toc}{size=\large}
+\setbeamerfont{section in toc}{size=\normalsize}
 \setbeamercolor{section in toc}{fg=black}
 
 %%%%% Tableaux, graphiques, schémas %%%%%
@@ -462,25 +462,26 @@
 %%%%% Page de titre : diapositive 1 %%%%%
 \insatitleframe
 
-%%%%% Sommaire (deux colonnes : parties 1 à 7, puis 8 à 13 ; ajuster si le nombre de parties change) %%%%%
+%%%%% Sommaire (trois colonnes de cinq parties : 1 à 5, 6 à 10, 11 à 15 ; ajuster si le nombre de parties change) %%%%%
 \begin{frame}{Sommaire}
   \etiquette{Plan}
+  % cairn et devise en haut à droite
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-1.15cm,yshift=-0.5cm]current page.north east) {\tikz[scale=1.1]{\pic at (0,0) {icone cairn};}};
+    \node[anchor=north east,inner sep=0pt,align=right,font=\sffamily\bfseries\footnotesize,text=insarouge] at ([xshift=-2.15cm,yshift=-0.7cm]current page.north east) {\doctagline};
+  \end{tikzpicture}
   \begin{columns}[T]
-    \begin{column}{0.37\textwidth}
+    \begin{column}{0.24\textwidth}
       \vspace{0.2cm}
-      \tableofcontents[sections={1-7},hideallsubsections]
+      \tableofcontents[sections={1-5},hideallsubsections]
     \end{column}
-    \begin{column}{0.37\textwidth}
+    \begin{column}{0.39\textwidth}
       \vspace{0.2cm}
-      \tableofcontents[sections={8-13},hideallsubsections]
+      \tableofcontents[sections={6-10},hideallsubsections]
     \end{column}
-    \begin{column}{0.22\textwidth}
-      \centering
-      \vspace{0.3cm}
-      \begin{tikzpicture}[scale=2.3]
-        \pic at (0,0) {icone cairn};
-      \end{tikzpicture}\\[0.2cm]
-      {\sffamily\bfseries\color{insarouge}\doctagline}
+    \begin{column}{0.36\textwidth}
+      \vspace{0.2cm}
+      \tableofcontents[sections={11-15},hideallsubsections]
     \end{column}
   \end{columns}
 \end{frame}
@@ -495,12 +496,14 @@
 \include{chap_marketing}         % 5.  Marketing : promesses, terrains, ce qu'on ne promet pas
 \include{chap_finances}          % 6.  Finances
 \include{chap_france}            % 7.  Produire en France (réindustrialisation)
-\include{etude}                  % 8.  Étude documentaire : coûts, freins F1 à F7, opportunités
-\include{chap_swot}              % 9.  SWOT et enjeux
-\include{chap_quanti}            % 10. Étude quantitative : cibles, questionnaire, seuils de décision
-\include{chap_questionnaire}     % 11. Questionnaire en ligne : 13 questions (blocs A, B, C), résultats à compléter
-\include{chap_brouillage}        % 12. Résister au brouillage : menaces, réponses, huitième risque
-\include{conclusion}             % 13. Risques, prochaines étapes, conclusion
+\include{chap_organisation}      % 8.  Organisation : organigramme fonctionnel, six postes, effectifs
+\include{chap_pi}                % 9.  Propriété intellectuelle et brevets : marque, licences, GPL, brevet, plan
+\include{etude}                  % 10. Étude documentaire : coûts, freins F1 à F7, opportunités
+\include{chap_swot}              % 11. SWOT et enjeux
+\include{chap_quanti}            % 12. Étude quantitative : cibles, questionnaire, seuils de décision
+\include{chap_questionnaire}     % 13. Questionnaire en ligne : 13 questions (blocs A, B, C), résultats à compléter
+\include{chap_brouillage}        % 14. Résister au brouillage : menaces, réponses, huitième risque
+\include{conclusion}             % 15. Risques, prochaines étapes, conclusion
 
 
 %%%%% Sources (sources.bib : appel \cite{cle} dans les diapositives) %%%%%
@@ -517,14 +520,15 @@
       \end{multicols}
     \end{minipage}}
   \end{frame}}
-\diaposources{1}{20}{Sources 1/9~: consultées du 5 oct. au 16 nov. 2026}
-\diaposources{21}{40}{Sources 2/9}
-\diaposources{41}{59}{Sources 3/9}
-\diaposources{60}{79}{Sources 4/9}
-\diaposources{80}{99}{Sources 5/9}
-\diaposources{100}{119}{Sources 6/9}
-\diaposources{120}{139}{Sources 7/9}
-\diaposources{140}{159}{Sources 8/9}
-\diaposources{160}{999}{Sources 9/9}
+\diaposources{1}{20}{Sources 1/10~: consultées du 5 oct. au 29 nov. 2026}
+\diaposources{21}{40}{Sources 2/10}
+\diaposources{41}{60}{Sources 3/10}
+\diaposources{61}{80}{Sources 4/10}
+\diaposources{81}{100}{Sources 5/10}
+\diaposources{101}{120}{Sources 6/10}
+\diaposources{121}{140}{Sources 7/10}
+\diaposources{141}{160}{Sources 8/10}
+\diaposources{161}{180}{Sources 9/10}
+\diaposources{181}{999}{Sources 10/10}
 
 \end{document}

@@ -1,0 +1,244 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Partie « Propriété intellectuelle et brevets » (6 diapositives) -- à importer avec \include{chap_pi}
+%  Fichier de contenu : ni préambule ni \begin{document}, commence par \section.
+%
+%  Contenu : (1) ce qu'on protège et avec quel outil, (2) les droits des autres (Meshtastic, LoRa,
+%  Heltec, nom «FreeWave»), (3) la licence GPL-3.0 et le verrouillage du kit, (4) le brevet,
+%  (5) qui détient les droits et le secret des affaires, (6) plan d'action et budget de départ.
+%  Les sources (clés pi_...) apparaissent avec les autres, en fin de présentation.
+%
+%  Chiffres officiels repris (consultés le 29 novembre 2026) :
+%   - INPI (tarifs applicables au 2 juillet 2026) : marque 190 € pour une classe + 40 € par classe
+%     supplémentaire ; brevet : dépôt 26 € + rapport de recherche 520 € + délivrance 90 € = 636 €
+%     (tarif réduit : 13 + 260 + 45 = 318 €) ; dessin ou modèle 39 € + 23 € (noir et blanc) ou
+%     47 € (couleur) ; e-Soleau 15 € jusqu'à 50 Mo pour 5 ans ; PCT : 1 213 + 1 885 + 62 = 3 160 €.
+%   - Union européenne : 850 € (1re classe), 50 € (2e), 150 € (3e et suivantes) -- source secondaire
+%     (cabinet), à confirmer sur le site de l'EUIPO (la page officielle n'a pas pu être ouverte).
+%   - Calcul de la 6e diapositive : 3 e-Soleau (45) + marque INPI 2 classes (230) + marque UE
+%     2 classes (900) + dessin ou modèle (39 + 23 = 62) = 1 237 €, soit 1,5 % des 80 k€ d'autres
+%     charges fixes de l'année 1 (partie Finances). Ce budget n'est PAS dans la partie Finances.
+%  Limites : conditions de licence des brevets LoRa non trouvées en source publique ; marques
+%  « FREEWAVE » vérifiées aux États-Unis seulement (pas de recherche INPI/EUIPO possible ici) ;
+%  rien de ce chapitre n'est un avis juridique.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Propriété intellectuelle et brevets}
+
+% pastille numérotée dans le texte : \ipnum{1}
+\newcommand{\ipnum}[1]{\tikz[baseline=(n.base)]\node[num](n){#1};}
+% point numéroté : \ippoint{pastille}{titre}{texte}
+\newcommand{\ippoint}[3]{%
+  \noindent\begin{tabular}{@{}p{0.55cm}@{}p{\dimexpr\linewidth-0.55cm\relax}@{}}
+    #1 & \raggedright\arraybackslash{\footnotesize\sffamily\bfseries #2}\par\vspace{-1pt}{\footnotesize #3}
+  \end{tabular}\par\vspace{3pt}}
+% ligne d'une liste numérotée dans une carte : \iplig{pastille}{texte}
+\newcommand{\iplig}[2]{%
+  \noindent\begin{tabular}{@{}p{0.6cm}@{}p{\dimexpr\linewidth-0.6cm\relax}@{}}
+    #1 & \raggedright\arraybackslash\footnotesize #2
+  \end{tabular}\par\vspace{2pt}}
+% intitulé de carte
+\newcommand{\iptitre}[1]{{\sffamily\bfseries\normalsize\color{insarouge}#1}}
+
+%---------------------------------------------------------------------------
+% 1. Ce qu'on protège, et avec quel outil
+%---------------------------------------------------------------------------
+\begin{frame}{Ce qu'on protège, et avec quel outil}
+  \etiquette{Ce qu'on protège}
+  \centering
+  \renewcommand{\arraystretch}{1.18}\footnotesize
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \noindent\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{3.0cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{3.6cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{3.3cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+    \rowcolor{insarose}\textcolor{insarouge}{\bfseries Quoi} & \textcolor{insarouge}{\bfseries Outil} & \textcolor{insarouge}{\bfseries Coût officiel} & \textcolor{insarouge}{\bfseries Décision}\\
+    Nom et logo & Marque~: INPI, puis Union européenne & 190\,€ + 40\,€ par classe (France)~; 850\,€ + 50\,€ (UE) & \oui Oui, une fois le nom vérifié\\
+    \arrayrulecolor{insagris!30}\hline
+    Forme du boîtier & Dessin ou modèle, droit d'auteur & 39\,€ + 23 à 47\,€ par reproduction & \oui Oui, avant le moule (≈ 33\,k€)\\
+    \hline
+    Réglages, outils, site & Droit d'auteur, automatique~; GPL-3.0 pour le firmware & 0\,€ & \oui Oui, licence à choisir\\
+    \hline
+    Guides, textes, images & Droit d'auteur, automatique & 0\,€ & \oui Oui, à dater\\
+    \hline
+    Preuve de la date & e-Soleau (conservée 5 ans) & 15\,€ & \oui Oui\\
+    \hline
+    Savoir-faire~: fournisseurs, prix, tests & Secret des affaires & 0\,€ & \oui Oui, avec mesures\\
+    \rowcolor{insabeige}
+    Invention technique & Brevet & 636\,€ en France jusqu'à la délivrance & \non Pas maintenant\\
+  \end{tabular}
+  \srcnote{Tarifs INPI applicables au 2 juillet 2026~; tarifs de l'UE d'après un cabinet de marques (à confirmer sur le site de l'EUIPO)~; hors honoraires de conseil. Brevet~: dépôt 26\,€ + recherche 520\,€ + délivrance 90\,€. Le droit d'auteur naît sans formalité. \cite{pi_inpi_pdf,pi_euipo_tarifs,pi_inpi_esoleau,pi_inpi_logiciel}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% 2. Les droits des autres
+%---------------------------------------------------------------------------
+\begin{frame}{Les droits des autres, et le nom «\,\nomproduit\,»}
+  \etiquette{Droits des autres}
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.1cm,valign=top,colback=insabeige]
+        \raggedright\iptitre{Meshtastic®}\\[1pt]
+        {\footnotesize Interdit dans le nom du produit ou du domaine. Libre~: le logo «\,M-Powered\,». Logo sur du matériel~: accord écrit de 2 ans, révocable, conception 100\,\% originale.\par}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.1cm,valign=top,colback=insabeige]
+        \raggedright\iptitre{LoRa® (Semtech)}\\[1pt]
+        {\footnotesize Marque~: jamais dans le nom du produit, permission préalable, mention de propriété. Brevets~: modulation propriétaire, conditions de licence introuvables en source publique~: à faire vérifier.\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.1cm,valign=top,colback=insabeige]
+        \raggedright\iptitre{Heltec (la carte)}\\[1pt]
+        {\footnotesize Nous revendons des cartes achetées~: aucun droit de conception en jeu. Schéma publié, licence non indiquée~: ne pas copier la carte quand l'équipe concevra la sienne (phases 2 et 3).\par}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.1cm,valign=top,colback=insarose,colframe=insarouge,boxrule=0.9pt]
+        \raggedright\iptitre{FreeWave Technologies, Inc.}\\[1pt]
+        {\footnotesize Cinq marques américaines «\,FREEWAVE\,», dont une pour radios, modems et routeurs. Notre nom de travail se heurte à un acteur du même métier~: renommer avant tout dépôt.\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.08cm}
+  \begin{pcompact}\centering\footnotesize
+    Le plus urgent est le nom~: recherche d'antériorités (INPI, EUIPO, OMPI) avant tout dépôt.
+  \end{pcompact}
+  \srcnote{Marques FREEWAVE~: base américaine seulement, la recherche en France et dans l'UE reste à faire. Aucune de ces règles n'est un avis juridique. \cite{meshtastic_licence,meshtastic_grants,pi_semtech_faq,pi_semtech_marques,pi_lora_wiki,pi_heltec_wiki,pi_freewave_justia}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% 3. Logiciel libre : la GPL-3.0
+%---------------------------------------------------------------------------
+\begin{frame}{Logiciel libre~: ce que la GPL-3.0 impose}
+  \etiquette{Logiciel libre}
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.8cm,valign=top,colback=insarose!45]
+        \raggedright\iptitre{Ce que la licence nous impose}\par\vspace{3pt}
+        \iplig{\ipnum{1}}{Joindre la licence et le moyen d'obtenir le code source (dépôt, version exacte).}
+        \iplig{\ipnum{2}}{Publier sous GPL-3.0 nos modifications du firmware.}
+        \iplig{\ipnum{3}}{Ne rien ajouter qui limite l'acheteur.}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=2.8cm,valign=top,colback=white,colframe=insarouge,boxrule=0.9pt]
+        \raggedright\iptitre{Le point de friction~: le verrouillage}\\[1pt]
+        {\footnotesize Un kit grand public est un «\,User Product\,»~: il faut remettre les «\,Installation Information\,» (méthodes, clés) pour installer une version modifiée. La partie Brouillage prévoit démarrage sécurisé et mises à jour signées~: si seule l'équipe détient la clé, le kit est verrouillé.\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.06cm}
+  \begin{pcompact}\raggedright\footnotesize
+    \textbf{Pistes à arbitrer~:} clé du propriétaire ou mode développement~; mises à jour signées comme canal officiel, sans interdire un autre logiciel~; avis d'un juriste avant d'activer le verrouillage (aucune décision de justice n'a tranché).
+  \end{pcompact}
+  \vspace{0.06cm}
+  \begin{pcompact}\centering\footnotesize
+    La marque protège contre les faux «\,\nomproduit\,»~; le verrou ne doit pas empêcher de changer le logiciel.
+  \end{pcompact}
+  \srcnote{GPL-3.0~: le firmware Meshtastic (partie Fonctionnement). Application aux kits grand public~: d'après une analyse de la clause «\,User Product\,», non tranchée par la justice. \cite{meshtastic_fw,pi_gpl_fossa,pi_gnu_tivo,br_espressif_secu}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% 4. Brevet : pas maintenant
+%---------------------------------------------------------------------------
+\begin{frame}{Brevet~: pas maintenant, et pourquoi}
+  \etiquette{Brevet}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \ippoint{\ipnum{1}}{Le logiciel est exclu}{Un programme «\,pris isolément\,» n'est pas brevetable (CPI L611-10)~; celui du kit est Meshtastic, en GPL-3.0.}
+      \ippoint{\ipnum{2}}{Rien d'inventé dans le kit}{Composants du commerce, assemblage simple~: aucune pièce propriétaire, rien de nouveau à protéger.}
+      \ippoint{\ipnum{3}}{Un coût hors de proportion}{636\,€ en France (318\,€ au tarif réduit), plus de 3\,000\,€ pour un PCT, un territoire à la fois, hors conseil.}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      {\footnotesize\sffamily\bfseries Frais officiels, en euros\par}\vspace{2pt}
+      \begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+        \foreach \y/\lab/\v/\col/\txt in {
+            0/{e-Soleau}/0.04/insarouge/{15},
+            -0.55/{Dessin ou modèle}/0.04/insarouge/{39},
+            -1.1/{Marque INPI (2 cl.)}/0.14/insarouge/{230},
+            -1.65/{Brevet INPI}/0.38/insagris/{636},
+            -2.2/{Marque UE (2 cl.)}/0.54/insarouge/{900},
+            -2.75/{Demande PCT}/1.9/insagris/{3\,160}} {
+          \node[anchor=east,font=\scriptsize] at (2.6,\y) {\lab};
+          \fill[\col] (2.65,\y-0.17) rectangle (2.65+\v,\y+0.17);
+          \node[anchor=west,font=\scriptsize\bfseries] at (2.7+\v,\y) {\txt};}
+        \draw[insagris] (2.65,0.3) -- (2.65,-3.05);
+      \end{tikzpicture}\\[2pt]
+      {\tiny Échelle linéaire. Brevet et PCT en gris~; marques et dessin en rouge.\par}
+    \end{column}
+  \end{columns}
+  \vspace{-0.02cm}
+  \begin{pointcle}\centering\footnotesize
+    À rouvrir si le développement produit une vraie invention technique (par exemple une méthode de détection du brouillage)~: déposer avant toute publication, car la nouveauté se perd en parlant, puis 12 mois pour étendre à l'étranger.
+  \end{pointcle}
+  \srcnote{Brevet~: INPI, 26\,€ + 520\,€ + 90\,€ (réduction de 50\,\% pour les petites entreprises, demandée au dépôt). PCT~: 1\,213\,€ + 1\,885\,€ + 62\,€, avant les phases nationales. Marques~: 190\,€ + 40\,€ en France, 850\,€ + 50\,€ dans l'UE. \cite{pi_inpi_logiciel,pi_inpi_brevet,pi_inpi_pdf,pi_inpi_tarifs,pi_inpi_etranger,pi_euipo_tarifs}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% 5. Qui détient les droits, et le secret des affaires
+%---------------------------------------------------------------------------
+\begin{frame}{Qui détient les droits, et le secret des affaires}
+  \etiquette{Titularité et secret}
+  \begin{columns}[T]
+    \begin{column}{0.315\textwidth}
+      \begin{carte}[height=3.95cm,valign=top,colback=insabeige]
+        \raggedright\iptitre{Salariés}\\[1pt]
+        {\footnotesize Logiciel créé dans le cadre des fonctions ou sur instruction~: droits à l'employeur, de plein droit (L113-9). Invention de mission~: à l'employeur, avec rémunération supplémentaire (L611-7).\par}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.315\textwidth}
+      \begin{carte}[height=3.95cm,valign=top,colback=insarose,colframe=insarouge,boxrule=0.9pt]
+        \raggedright\iptitre{Fondateurs et tiers}\\[1pt]
+        {\footnotesize Sans contrat de travail, aucun transfert automatique~; et le modèle ne prévoit aucun salaire fondateur. À faire~: une cession écrite à la société (code, textes, logo, nom) par chaque fondateur, stagiaire ou prestataire.\par}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.315\textwidth}
+      \begin{carte}[height=3.95cm,valign=top,colback=insabeige]
+        \raggedright\iptitre{Secret des affaires}\\[1pt]
+        {\footnotesize Trois conditions~: secret, valeur commerciale, mesures de protection raisonnables. L'ingénierie inverse est licite sauf clause contraire~: le kit lui-même ne sera pas secret. À protéger~: fournisseurs, prix d'achat, marges, procédure de test.\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \begin{pcompact}\centering\footnotesize
+    Dès la création de la société~: cessions de droits des fondateurs, et clauses de confidentialité dans chaque contrat.
+  \end{pcompact}
+  \srcnote{Invention hors mission attribuable à l'entreprise~: «\,juste prix\,» pour le salarié~; non attribuable~: elle reste au salarié. Litiges~: commission nationale des inventions de salariés (gratuite, 6 mois). Les textes cités ne traitent pas les fondateurs sans contrat de travail~: raisonnement à faire valider. \cite{pi_cms_logiciel,pi_cms_inventions,pi_cms_secret}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% 6. Plan d'action et budget de départ
+%---------------------------------------------------------------------------
+\begin{frame}{Plan d'action et budget de départ}
+  \etiquette{Plan d'action}
+  \begin{columns}[T]
+    \begin{column}{0.63\textwidth}
+      \renewcommand{\arraystretch}{1.15}\footnotesize
+      \hyphenpenalty=10000 \exhyphenpenalty=10000
+      \noindent\begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries\color{insarouge}}p{1.9cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+        \rowcolor{insarose}Tout de suite & Recherche d'antériorités sur le nom, changement de nom si besoin. e-Soleau (boîtier, logo, guides). Cessions et confidentialité signées. Accord demandé à Meshtastic et à Semtech.\\
+        \arrayrulecolor{insagris!30}\hline
+        3 à 6 mois & Dépôt de la marque à l'INPI (2 classes~: 230\,€). Mentions de marque, notice GPL. Arbitrage du verrouillage (partie Brouillage).\\
+        \hline
+        \rowcolor{insarose}6 à 12 mois & Extension à l'UE dans le délai de priorité de 6 mois (900\,€). Dessin ou modèle du boîtier avant le moule. Aide SME Fund.\\
+        \hline
+        Phases 2 et 3 & Carte propre~: liberté d'exploitation (brevets LoRa), accord Heltec. Brevet seulement si une invention apparaît.\\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{carte}[height=1.15cm,valign=top,colback=insarose]
+        \raggedright\gros{≈ 1\,240\,€}\\[1pt]{\scriptsize de taxes officielles en 12 mois\par}
+      \end{carte}
+      \vspace{0.05cm}
+      \begin{carte}[height=1.15cm,valign=top]
+        \raggedright\gros{1,5\,\%}\\[1pt]{\scriptsize des 80\,k€ d'autres charges fixes de l'an 1\par}
+      \end{carte}
+      \vspace{0.05cm}
+      \begin{carte}[height=1.45cm,valign=top]
+        \raggedright\gros{Poste 3}\\[1pt]{\scriptsize Qualité et conformité porte le sujet, avec un conseil en propriété industrielle ponctuel\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \srcnote{1\,237\,€ = 3 e-Soleau (45\,€) + marque INPI, 2 classes (230\,€) + marque UE, 2 classes (900\,€) + dessin ou modèle (39\,€ + 23\,€). Honoraires de conseil non chiffrés~; budget absent de la partie Finances. SME Fund~: remboursement partiel des frais, plafond de l'ordre de 7\,000\,€ (à vérifier). \cite{pi_inpi_pdf,pi_euipo_tarifs,pi_inpi_marque,pi_inpi_brevet}}
+\end{frame}

@@ -1,0 +1,159 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Partie « Organisation » (3 diapositives) -- à importer avec \include{chap_organisation}
+%  Fichier de contenu : ni préambule ni \begin{document}, commence par \section.
+%
+%  Contenu : (1) organigramme fonctionnel, (2) les six postes et leurs missions,
+%  (3) effectifs sur trois ans et coût des postes.
+%
+%  Règle de départ : en dehors des développeurs et des ouvriers d'atelier, six postes au plus
+%  (direction, administration, finance, etc.). Les six postes comptés sont :
+%    1 Direction générale ; 2 Production et achats ; 3 Qualité et conformité ;
+%    4 Commercial et partenariats ; 5 Marketing, communauté et support ; 6 Administration et finance
+%    (numérotés de gauche à droite sur l'organigramme).
+%  Le responsable technique est l'un des développeurs : il n'est pas compté dans les six.
+%
+%  Chiffres repris des autres parties, sans les redéfinir :
+%   - développeurs : 2, 3 puis 4 (charges fixes « dont développeurs » 120 / 180 / 240 k€ de la
+%     partie Finances, soit 60 k€ par développeur) ;
+%   - ouvriers d'atelier : « ≈ 2 emplois d'assemblage à 22 000 kits » (partie Produire en France) ;
+%     calcul de la 3e diapositive : (kits vendus + 1 kit offert pour 10 vendus) × 10 min ÷ 1 600 h par
+%     an = 2 200 × 10 min = 367 h (0,2 emploi), 8 800 × 10 min = 1 467 h (0,9), 24 200 × 10 min =
+%     4 033 h (2,5) ;
+%   - autres charges fixes : 430 − 240 = 190 k€ en année 3 (80 en année 1, 150 en année 2).
+%  Les six postes au coût d'un développeur (60 k€) font 360 k€ par an : plus que les 190 k€
+%  d'autres charges du modèle. Le modèle ne prévoit aucun salaire fondateur : la troisième
+%  diapositive le dit et laisse à l'équipe le choix des postes à salarier. À retirer si inutile.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Organisation}
+
+%---------------------------------------------------------------------------
+% Diapositive 1 : organigramme fonctionnel
+%---------------------------------------------------------------------------
+\begin{frame}{Organigramme fonctionnel de l'entreprise}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+      poste/.style={draw=insarouge,fill=insarose,line width=0.9pt,rounded corners=2pt,
+                    minimum width=2.08cm,minimum height=1.45cm,inner sep=2pt,align=center,text width=1.98cm},
+      tech/.style={draw=insarouge,fill=white,line width=0.9pt,rounded corners=2pt,
+                    minimum width=2.08cm,minimum height=1.45cm,inner sep=2pt,align=center,text width=1.98cm},
+      equipe/.style={draw=insagris,fill=white,line width=0.9pt,rounded corners=2pt,
+                    minimum width=2.08cm,minimum height=1.2cm,inner sep=2pt,align=center,text width=1.98cm},
+      dg/.style={draw=black,fill=insarouge,line width=1pt,rounded corners=2pt,text=white,
+                    minimum width=5.0cm,minimum height=0.95cm,inner sep=3pt,align=center},
+      lien/.style={insagris,line width=1pt}]
+    \hyphenpenalty=10000 \exhyphenpenalty=10000
+    % liens (colonnes à x = 1,04 ; 3,21 ; 5,38 ; 7,55 ; 9,72 ; 11,89)
+    \draw[lien] (6.465,-0.475) -- (6.465,-1.0);
+    \draw[lien] (1.04,-1.0) -- (11.89,-1.0);
+    \foreach \x in {1.04,3.21,5.38,7.55,9.72,11.89} {\draw[lien] (\x,-1.0) -- (\x,-1.4);}
+    \draw[lien] (1.04,-3.12) -- (1.04,-3.5);
+    \draw[lien] (3.21,-3.12) -- (3.21,-3.5);
+    % direction
+    \node[dg] (d) at (6.465,0) {{\bfseries Direction générale}\\[-1pt]{\scriptsize stratégie, financement, partenaires}};
+    % fonctions
+    \node[tech]  (t) at (1.04,-2.125)  {{\bfseries Technique et logiciel libre}\\[-1pt]{\scriptsize responsable~: un développeur}};
+    \node[poste] (p) at (3.21,-2.125) {{\bfseries Production et achats}};
+    \node[poste] (q) at (5.38,-2.125) {{\bfseries Qualité et conformité}};
+    \node[poste] (c) at (7.55,-2.125) {{\bfseries Commercial et partenariats}};
+    \node[poste] (m) at (9.72,-2.125) {{\bfseries Marketing, communauté et support}};
+    \node[poste] (a) at (11.89,-2.125) {{\bfseries Administration et finance}};
+    % équipes opérationnelles
+    \node[equipe] (e1) at (1.04,-4.1)  {{\bfseries Développeurs}\\[-1pt]{\scriptsize 2, puis 3, puis 4}};
+    \node[equipe] (e2) at (3.21,-4.1) {{\bfseries Ouvriers d'atelier}\\[-1pt]{\scriptsize ≈ 2 emplois}};
+    % pastilles numérotées des six postes, de gauche à droite
+    \node[num] at (d.north) {1};
+    \node[num] at (p.north) {2};
+    \node[num] at (q.north) {3};
+    \node[num] at (c.north) {4};
+    \node[num] at (m.north) {5};
+    \node[num] at (a.north) {6};
+    % légende
+    \begin{scope}[shift={(5.2,-3.85)},font=\scriptsize]
+      \draw[insarouge,fill=insarose,line width=0.9pt,rounded corners=1pt] (0,-0.12) rectangle (0.45,0.12);
+      \node[anchor=west] at (0.55,0) {poste d'administration (six au plus, direction comprise)};
+      \draw[insagris,fill=white,line width=0.9pt,rounded corners=1pt] (0,-0.52) rectangle (0.45,-0.28);
+      \node[anchor=west] at (0.55,-0.4) {développeurs et ouvriers d'atelier (hors des six postes)};
+    \end{scope}
+  \end{tikzpicture}
+  \srcnote{Organisation proposée, à valider par l'équipe. Développeurs~: partie Finances (quatre en année 3)~; ouvriers d'atelier~: partie Produire en France (≈ 2 emplois d'assemblage à 22\,000 kits).}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% Diapositive 2 : les six postes et leurs missions
+%---------------------------------------------------------------------------
+\begin{frame}{Les six postes, et ce qu'ils couvrent}
+  \centering
+  \renewcommand{\arraystretch}{1.28}\scriptsize
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{0.45cm}@{\hspace{5pt}}>{\raggedright\arraybackslash\bfseries}p{2.75cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{6.2cm}@{\hspace{6.5pt}}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+    \rowcolor{insarose}\textcolor{insarouge}{\bfseries N°} & \textcolor{insarouge}{\bfseries Poste} & \textcolor{insarouge}{\bfseries Missions} & \textcolor{insarouge}{\bfseries Risque ou partie couverts}\\
+    \textcolor{insarouge}{\bfseries 1} & Direction générale & Stratégie, financement (précommandes, bourse French Tech), relations avec les ONG et les collectivités, décision «\,poursuivre, ajuster, arrêter\,» & Trésorerie\\
+    \arrayrulecolor{insagris!30}\hline
+    \textcolor{insarouge}{\bfseries 2} & Production et achats & Cartes, batteries, boîtiers, stock, planning de l'atelier, expéditions & Coût de 30,30\,€ par kit\\
+    \hline
+    \textcolor{insarouge}{\bfseries 3} & Qualité et conformité & Tests CE/RED, dossier EN 18031, Cyber Resilience Act, éco-contribution DEEE, assurance & Conformité et droit\\
+    \hline
+    \textcolor{insarouge}{\bfseries 4} & Commercial et partenariats & Clubs, ONG, distributeurs, collectivités~; programme «\,1 kit offert pour 10 vendus\,» & Marché cible\\
+    \hline
+    \textcolor{insarouge}{\bfseries 5} & Marketing, communauté et support & Site, guides en français, réseaux, assistance aux utilisateurs, lien avec la communauté Meshtastic & Promesses et limites, concurrence du fait-maison\\
+    \hline
+    \textcolor{insarouge}{\bfseries 6} & Administration et finance & Comptabilité, paie, TVA, trésorerie, contrats, suivi des seuils d'arrêt & Trésorerie\\
+    \rowcolor{insabeige}
+    & Développeurs & Réglages et logiciel, application, tests de brouillage en cage blindée, contributions au projet libre & Projet libre amont, brouillage\\
+    \rowcolor{insabeige}
+    & Ouvriers d'atelier & Assemblage, flashage et test (10 min par kit), emballage & Qualité du kit\\
+  \end{tabular}
+  \srcnote{Répartition proposée, à valider par l'équipe. Risques~: matrice de la partie Risques et suite. Les développeurs (dont le responsable technique) et les ouvriers d'atelier ne sont pas comptés dans les six postes.}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% Diapositive 3 : effectifs sur trois ans et coût des postes
+%---------------------------------------------------------------------------
+\begin{frame}{Effectifs sur trois ans et coût des postes}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \centering
+      % 1 personne = 0,235 cm ; barres à x = 1,0 ; 2,55 ; 4,1
+      \begin{tikzpicture}[x=1cm,y=0.225cm,font=\scriptsize]
+        % plafond des six postes (pointillé) au-dessus des développeurs et de l'atelier
+        \foreach \x/\d/\a/\tot in {1.0/2/0.2/{8,2}, 2.55/3/0.9/{9,9}, 4.1/4/2.5/{12,5}} {
+          \pgfmathsetmacro{\yb}{\d+\a}
+          \pgfmathsetmacro{\yt}{\d+\a+6}
+          \fill[insarouge] (\x-0.5,0) rectangle (\x+0.5,\d);
+          \fill[insaorange] (\x-0.5,\d) rectangle (\x+0.5,\yb);
+          \filldraw[fill=insabeige,draw=insagris,dashed,line width=0.8pt] (\x-0.5,\yb) rectangle (\x+0.5,\yt);
+          \node[font=\scriptsize\bfseries,text=insagris] at (\x,\yt+1.1) {\tot};}
+        \node[font=\scriptsize\bfseries,text=white] at (1.0,1.0) {2};
+        \node[font=\scriptsize\bfseries,text=white] at (2.55,1.5) {3};
+        \node[font=\scriptsize\bfseries,text=white] at (4.1,2.0) {4};
+        \draw[insagris,thick] (0.3,0) -- (4.8,0);
+        \foreach \x/\t in {1.0/An 1, 2.55/An 2, 4.1/An 3} {\node[anchor=north,font=\scriptsize\bfseries] at (\x,-0.2) {\t};}
+        % tableau aligné sous les barres
+        \node[anchor=east,font=\scriptsize] at (0.1,-2.4) {\textcolor{insarouge}{\rule{0.18cm}{0.18cm}}\ développeurs};
+        \node[anchor=east,font=\scriptsize] at (0.1,-4.2) {\textcolor{insaorange}{\rule{0.18cm}{0.18cm}}\ atelier (emplois)};
+        \node[anchor=east,font=\scriptsize] at (0.1,-6.0) {\textcolor{insagris}{\rule{0.18cm}{0.18cm}}\ postes (plafond)};
+        \foreach \x/\d in {1.0/2,2.55/3,4.1/4} {\node at (\x,-2.4) {\d};}
+        \node at (1.0,-4.2) {0,2}; \node at (2.55,-4.2) {0,9}; \node at (4.1,-4.2) {2,5};
+        \foreach \x in {1.0,2.55,4.1} {\node at (\x,-6.0) {6};}
+        \node[anchor=east,font=\scriptsize\bfseries,text=insagris] at (0.1,12.6) {personnes};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{carte}[height=1.1cm,valign=top,colback=insarose]
+        \raggedright\gros{12,5 emplois au plus}\\[1pt]{\scriptsize en année 3~: 4 + 2,5 + 6 postes\par}
+      \end{carte}
+      \vspace{0.05cm}
+      \begin{carte}[height=1.1cm,valign=top]
+        \raggedright\gros{360\,k€ par an}\\[1pt]{\scriptsize six postes à 60\,k€ chacun\par}
+      \end{carte}
+      \vspace{0.05cm}
+      \begin{carte}[height=1.1cm,valign=top]
+        \raggedright\gros{190\,k€ par an}\\[1pt]{\scriptsize d'autres charges fixes prévues en année 3\par}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \begin{pcompact}\centering\footnotesize
+    Le modèle ne prévoit aucun salaire fondateur~: reste à choisir quels postes salarier, et quand.
+  \end{pcompact}
+  \srcnote{Développeurs~: charges fixes de 120, 180 et 240\,k€ à 60\,k€ chacun. Atelier~: (kits vendus + kits offerts) × 10 min ÷ 1\,600 h par an. Postes~: plafond de six, coût supposé égal à celui d'un développeur. Partie Finances (hypothèses).}
+\end{frame}
