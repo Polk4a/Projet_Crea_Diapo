@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  Partie « Fonctionnement » (4 diapositives) -- à importer avec \include{chap_fonctionnement}
+%  Partie « Fonctionnement » (6 diapositives) -- à importer avec \include{chap_fonctionnement}
 %  Fichier de contenu : ni préambule ni \begin{document}, commence par \section.
-%  Vue d'ensemble, partie physique, partie logicielle, trajet d'un message.
+%  Vue d'ensemble, partie physique, modèle 3D (2 diapositives), partie logicielle, trajet d'un message.
 %  Corrections de cette version : 239 octets (et non kilooctets) par message, ≈ 1 kbit/s en LongFast
 %  (et non Mbit/s), 3 relais par défaut et 7 au maximum (et non 50) ; les deux encadrés de la première
 %  diapositive, qui répétaient les deux suivantes, sont remplacés par deux cartes de parcours.
@@ -112,6 +112,72 @@
     \end{column}
   \end{columns}
   \srcnote{Sources~: \cite{heltec_v3,heltec_docs,techconnect}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% Modèle 3D du kit (2 diapositives, 6 rendus) -- images 3d_*.jpg dans images/
+% Modèle CadQuery / OpenCascade exporté en STEP (AP214, mm) : 52 pièces.
+%---------------------------------------------------------------------------
+\begin{frame}{Le kit en 3D~: un boîtier de poche}
+  \begin{columns}[T]
+    \begin{column}{0.325\textwidth}
+      \begin{carte}[height=1.45cm,valign=top]
+        \raggedright\gros{66 $\times$ 40 $\times$ 20\,mm}\\[1pt]
+        {\scriptsize boîtier~; 178\,mm avec l'antenne}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \begin{carte}[height=1.45cm,valign=top]
+        \raggedright\gros{2 coques}\\[1pt]
+        {\scriptsize imprimées en 3D, 4 vis M2}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \begin{carte}[height=1.45cm,valign=top]
+        \raggedright\gros{Fichier STEP}\\[1pt]
+        {\scriptsize pour AutoCAD et l'impression 3D}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_1_ensemble.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Vue d'ensemble, antenne 868\,MHz}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_2_detail.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Écran, bouton PRG, port USB-C}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_6_dessus.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Vue de dessus}
+    \end{column}
+  \end{columns}
+  \srcnote{Modèle réalisé avec CadQuery (OpenCascade) aux cotes des composants~; implantation sur la carte approchée. Source~: \cite{heltec_v3}}
+\end{frame}
+
+\begin{frame}{Le kit en 3D~: à l'intérieur}
+  \begin{columns}[T]
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_3_eclatee.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Vue éclatée}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_4_coupe.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Coupe~: carte au-dessus de la batterie}
+    \end{column}
+    \begin{column}{0.325\textwidth}
+      \centering\includegraphics[width=\linewidth]{3d_5_dessous.jpg}\\[-1pt]
+      {\scriptsize\color{insagris} Dessous~: vis M2 et étiquette}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \begin{pointcle}\centering\footnotesize
+    Carte Heltec V3 au-dessus d'une batterie Li-Po de 1\,000\,mAh, interrupteur sur le flanc,
+    câble IPEX vers l'embase SMA de l'antenne~: tout tient dans le boîtier.
+  \end{pointcle}
+  \srcnote{Rendus du modèle 3D (52 pièces). La batterie de 1\,000\,mAh est un choix de conception, à confirmer.}
 \end{frame}
 
 %---------------------------------------------------------------------------
