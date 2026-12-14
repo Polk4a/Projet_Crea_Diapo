@@ -1,14 +1,63 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  Partie « Finances » (2 diapositives) -- à importer avec \include{chap_finances}
+%  Partie « Finances » (7 diapositives) -- à importer avec \include{chap_finances}
 %  Fichier de contenu : ni préambule ni \begin{document}, commence par \section.
-%  Décomposition du prix d'un kit, compte de résultat sur trois ans.
-%  Source unique du modèle : les parties SWOT (marges par offre, sensibilités) et Étude quantitative
-%  (seuils) reprennent ces hypothèses sans les redéfinir.
-%  Tous les chiffres sont des HYPOTHÈSES de travail (scénario de référence), cohérentes entre
-%  elles : prix 69 € TTC (57,50 € HT), matériel 30,30 €, vente 4 €, kits solidaires 1 pour 10,
-%  volumes 2 000 / 8 000 / 22 000 kits, charges fixes 200 / 330 / 430 k€.
+%
+%  Source unique des chiffres : le prévisionnel FISY Essentiel du projet
+%  (FreeWave_FISY_previsionnel.xlsx : 5 ans, démarrage le 1er janvier 2027), rempli avec les
+%  hypothèses de ce rapport ; le détail est dans l'onglet « Hypothèses FreeWave » du classeur.
+%  Hypothèses principales : kit 69 € TTC (57,50 € HT) ; achat 33,33 € par kit vendu (matériel
+%  30,30 € + 1 kit offert pour 10) ; vente, SAV, logistique 4 € par kit ; 2 000 / 8 000 / 22 000
+%  kits, puis 22 000 en années 4 et 5 ; 2 / 3 / 4 développeurs à 42 000 € brut (≈ 60 k€ chargés) ;
+%  aucun salaire de fondateur ; autres charges fixes 80 / 150 / 190 k€ ; tests CE 11 k€ ; stock
+%  de 100 k€ ; financement : fondateurs 10 k€, prêts d'honneur 40 k€, bourse French Tech 30 k€,
+%  investisseurs 420 k€ (pistes à valider, aucune n'est obtenue).
+%  Contrôles (k€) : EBE an 3 = 1 265 − 733,26 − 278 − 240,24 − 5,89 = 7,61 ;
+%  résultat cumulé = −145,4 − 173,0 + 5,0 + 6,0 + 6,5 = −300,9 ;
+%  besoins années 1 à 3 = 343,2 (CAF négative hors subvention) + 93,6 (BFR) + 11,7 (investissements)
+%  = 448,5 ; trésorerie fin 2029 = 500 − 448,5 + 7,6 = 59,1.
+%  Par kit en année 3 : charges fixes = (190 + 240,24 + 5,89 + 2,6) / 22 000 = 19,94 €, dont
+%  développeurs 10,92 € et autres 9,02 € ; résultat 0,23 €.
+%  Sensibilités recalculées avec FISY : 15 000 kits par an dès l'année 3 → −135 k€ par an,
+%  trésorerie négative dès mars 2029 ; 27 000 kits → +105 k€ par an, pertes effacées fin 2031.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Finances}
+
+%---------------------------------------------------------------------------
+% l'essentiel
+%---------------------------------------------------------------------------
+\begin{frame}{Finances~: l'essentiel du prévisionnel}
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \begin{columns}[T]
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=1.72cm,valign=top]
+        \raggedright\gros{500\,k€ à lever}\\[2pt]
+        {\footnotesize d'ici mai 2027~: investisseurs 420\,k€, prêts d'honneur 40\,k€, bourse French Tech 30\,k€, fondateurs 10\,k€.}
+      \end{carte}
+      \vspace{0.1cm}
+      \begin{carte}[height=1.72cm,valign=top]
+        \raggedright\gros{≈ 21\,800 kits par an}\\[2pt]
+        {\footnotesize pour couvrir les charges (point mort). Le plan en prévoit 22\,000~: presque aucune marge.}
+      \end{carte}
+    \end{column}
+    \begin{column}{0.485\textwidth}
+      \begin{carte}[height=1.72cm,valign=top]
+        \raggedright\gros{Positif en année 3 (2029)}\\[2pt]
+        {\footnotesize après −145\,k€ et −173\,k€~: +5\,k€, puis +6 et +7\,k€. L'activité finance ensuite ses besoins.}
+      \end{carte}
+      \vspace{0.1cm}
+      \begin{carte}[height=1.72cm,valign=top]
+        \raggedright\gros{−301\,k€ fin 2031}\\[2pt]
+        {\footnotesize de résultat cumulé~: les pertes du démarrage ne sont pas rattrapées en cinq ans.}
+      \end{carte}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{pointcle}\centering\footnotesize
+    Le projet tient si la levée de 500\,k€ réussit, mais à 22\,000 kits par an il ne fait que couvrir ses charges~:
+    il faut ≈ 27\,000 kits par an, ou un prix plus haut, pour rembourser l'investissement en cinq ans.
+  \end{pointcle}
+  \srcnote{Prévisionnel FISY Essentiel sur 5 ans (démarrage le 1er janvier 2027), rempli avec les hypothèses de ce rapport~; détail dans l'onglet «\,Hypothèses FreeWave\,» du classeur. Source~: \cite{fisy}}
+\end{frame}
 
 %---------------------------------------------------------------------------
 % où vont les 69 € d'un kit
@@ -21,19 +70,19 @@
     \fill[insagris!25] (0,0)       rectangle (11.5,\h);
     \fill[insarouge]   (11.5,0)    rectangle (41.8,\h);
     \fill[insasafran]  (41.8,0)    rectangle (48.83,\h);
-    \fill[insaorange]  (48.83,0)   rectangle (59.74,\h);
-    \fill[insarose]    (59.74,0)   rectangle (68.38,\h);
-    \fill[black]       (68.38,0)   rectangle (69,\h);
+    \fill[insaorange]  (48.83,0)   rectangle (59.75,\h);
+    \fill[insarose]    (59.75,0)   rectangle (68.77,\h);
+    \fill[black]       (68.77,0)   rectangle (69,\h);
     \draw[white,line width=0.9pt] (11.5,0) -- (11.5,\h) (41.8,0) -- (41.8,\h) (48.83,0) -- (48.83,\h)
-                                  (59.74,0) -- (59.74,\h) (68.38,0) -- (68.38,\h);
+                                  (59.75,0) -- (59.75,\h) (68.77,0) -- (68.77,\h);
     \node[align=center,text=black] at (5.75,0.625)  {TVA\\{\bfseries 11,50\,€}};
     \node[align=center,text=white] at (26.65,0.625) {{\small\bfseries L'antenne}~: matériel et assemblage\\{\large\bfseries\sffamily 30,30\,€}};
     \node[align=center,text=black] at (45.3,0.625)  {Vente,\\kits\\offerts\\{\bfseries 7,03\,€}};
-    \node[align=center,text=white] at (54.3,0.625)  {{\bfseries Développeurs}\\{\bfseries 10,91\,€}};
-    \node[align=center,text=black] at (64.06,0.625) {Autres\\charges\\{\bfseries 8,64\,€}};
-    \node[anchor=south east,font=\tiny,text=black,align=right] at (69,\h+0.04) {résultat 0,62\,€};
-    \draw[decorate,decoration={brace,mirror,amplitude=4pt},insagris,thick] (48.83,-0.12) -- (68.38,-0.12)
-      node[midway,below=6pt,font=\scriptsize,text=insagris] {charges fixes~: 19,55\,€ par kit};
+    \node[align=center,text=white] at (54.29,0.625) {{\bfseries Développeurs}\\{\bfseries 10,92\,€}};
+    \node[align=center,text=black] at (64.26,0.625) {Autres\\charges\\{\bfseries 9,02\,€}};
+    \node[anchor=south east,font=\tiny,text=black,align=right] at (69,\h+0.04) {résultat 0,23\,€};
+    \draw[decorate,decoration={brace,mirror,amplitude=4pt},insagris,thick] (48.83,-0.12) -- (68.77,-0.12)
+      node[midway,below=6pt,font=\scriptsize,text=insagris] {charges fixes~: 19,94\,€ par kit};
   \end{tikzpicture}
 
   \vspace{-0.3cm}
@@ -54,80 +103,251 @@
     \begin{column}{0.41\textwidth}
       \begin{carte}[height=1.58cm,valign=top]
         \raggedright
-        \gros{≈ 11\,€ par kit}\\[1pt]
-        {\footnotesize financent quatre développeurs du logiciel libre.}
+        \gros{20,17\,€ de marge}\\[1pt]
+        {\footnotesize par kit (57,50 − 30,30 − 7,03)~: presque tout part dans les charges fixes.}
       \end{carte}
       \vspace{0.1cm}
       \begin{carte}[height=1.58cm,valign=top]
         \raggedright
-        \gros{17,90 à 19,90\,\$}\\[1pt]
-        {\footnotesize prix public d'une carte V3~: nous comptons 17\,€.}
+        \gros{≈ 11\,€ par kit}\\[1pt]
+        {\footnotesize financent quatre développeurs du logiciel libre.}
       \end{carte}
     \end{column}
   \end{columns}
-  \srcnote{Hypothèses de travail~: 22\,000 kits (année 3), TVA 20\,\%, 1 kit offert pour 10 vendus. Source~: \cite{heltec_v3}}
+  \srcnote{Année 3 du prévisionnel FISY~: 22\,000 kits, TVA 20\,\%, 1 kit offert pour 10 vendus, charges fixes de 438,7\,k€ (dont impôts, taxes et amortissements). Sources~: \cite{heltec_v3,fisy}}
 \end{frame}
 
 %---------------------------------------------------------------------------
-% trois ans de compte de résultat
+% compte de résultat sur cinq ans
 %---------------------------------------------------------------------------
-\begin{frame}{Compte de résultat sur trois ans}
+\begin{frame}{Compte de résultat sur cinq ans}
   \begin{columns}[T]
-    \begin{column}{0.57\textwidth}
-      \renewcommand{\arraystretch}{1.17}
-      \footnotesize
-      \begin{tabular}{@{}l@{\hspace{4pt}}r@{\hspace{9pt}}r@{\hspace{9pt}}r@{}}
+    \begin{column}{0.62\textwidth}
+      \renewcommand{\arraystretch}{1.08}
+      \footnotesize\setlength{\tabcolsep}{3pt}
+      \begin{tabular}{@{}l@{\hspace{4pt}}rrrrr@{}}
         \rowcolor{insarose}
-        \textcolor{insarouge}{\bfseries k€ sauf mention} & \textcolor{insarouge}{\bfseries An 1} & \textcolor{insarouge}{\bfseries An 2} & \textcolor{insarouge}{\bfseries An 3} \\
-        Kits vendus                 & 2\,000    & 8\,000    & 22\,000 \\
-        Chiffre d'affaires HT       & 115,0     & 460,0     & 1\,265,0 \\
-        Coûts variables             & −74,7     & −298,6    & −821,3 \\
-        Marge de contribution       & 40,3      & 161,4     & 443,7 \\
-        Charges fixes               & −200,0    & −330,0    & −430,0 \\
-        \quad dont développeurs     & 120,0     & 180,0     & 240,0 \\
+        \textcolor{insarouge}{\bfseries k€} & \textcolor{insarouge}{\bfseries 2027} & \textcolor{insarouge}{\bfseries 2028} & \textcolor{insarouge}{\bfseries 2029} & \textcolor{insarouge}{\bfseries 2030} & \textcolor{insarouge}{\bfseries 2031} \\
+        Kits vendus                 & 2\,000  & 8\,000  & 22\,000  & 22\,000  & 22\,000 \\
+        Chiffre d'affaires HT       & 115,0   & 460,0   & 1\,265,0 & 1\,265,0 & 1\,265,0 \\
+        Achats (kits)               & −66,7   & −266,6  & −733,3   & −733,3   & −733,3 \\
+        Charges externes            & −99,0   & −182,0  & −278,0   & −278,0   & −278,0 \\
+        Salaires et charges         & −120,1  & −180,2  & −240,2   & −240,2   & −240,2 \\
+        Impôts et taxes             & −1,6    & −2,1    & −5,9     & −5,9     & −5,9 \\
+        Bourse French Tech          & +30,0   & --      & --       & --       & -- \\
+        EBE                         & −142,3  & −170,9  & +7,6     & +7,6     & +7,6 \\
+        Amortissements              & −3,1    & −2,1    & −2,6     & −1,6     & −1,1 \\
         \rowcolor{insabeige}
-        \bfseries Résultat          & \bfseries −159,7 & \bfseries −168,6 & \bfseries +13,7 \\
-        Résultat cumulé             & −159,7    & −328,3    & −314,6 \\
+        \bfseries Résultat net      & \bfseries −145,4 & \bfseries −173,0 & \bfseries +5,0 & \bfseries +6,0 & \bfseries +6,5 \\
+        Résultat cumulé             & −145,4  & −318,4  & −313,4   & −307,4   & −300,9 \\
       \end{tabular}
     \end{column}
-    \begin{column}{0.40\textwidth}
+    \begin{column}{0.36\textwidth}
       \centering
       \begin{tikzpicture}
-        \begin{axis}[width=5.3cm,height=3.8cm,xmin=0,xmax=3,ymin=-520,ymax=60,
-            xtick={0,1,2,3},xticklabels={départ,An 1,An 2,An 3},ytick={-400,-200,0},
+        \begin{axis}[width=5.2cm,height=4.6cm,ybar,bar width=0.32cm,xmin=0.4,xmax=5.6,ymin=-360,ymax=60,
+            xtick={1,2,3,4,5},xticklabels={27,28,29,30,31},ytick={-300,-200,-100,0},
             tick label style={font=\scriptsize},
-            title={Résultat cumulé (k€)},title style={font=\scriptsize\bfseries,yshift=-3pt},
-            axis x line=bottom,axis y line=left,grid=major,grid style={insagris!25,thin},clip=false]
-          \addplot[insarouge,very thick,mark=*,mark size=2pt] coordinates {(0,0) (1,-159.7) (2,-328.3) (3,-314.6)};
-          \node[font=\tiny,anchor=north] at (axis cs:1,-178) {−160};
-          \node[font=\tiny,anchor=north] at (axis cs:2,-346) {−328};
-          \node[font=\tiny,anchor=north] at (axis cs:3,-332) {−315};
-          \draw[dashed,insaorange,thick] (axis cs:0,-450) -- (axis cs:3,-450);
-          \node[font=\tiny,text=insaorange,anchor=south west] at (axis cs:0.05,-445) {besoin ≈ 450};
+            title={Résultat net (k€)},title style={font=\scriptsize\bfseries,yshift=-3pt},
+            axis x line=bottom,axis y line=left,grid=major,grid style={insagris!25,thin},clip=false,
+            legend style={font=\tiny,draw=none,fill=none,at={(0.97,0.42)},anchor=east,legend columns=1}]
+          \addplot[fill=insarouge,draw=none] coordinates {(1,-145.4) (2,-173.0) (3,5.0) (4,6.0) (5,6.5)};
+          \addlegendentry{annuel}
+          \addplot[sharp plot,insagris,thick,mark=*,mark size=1.4pt] coordinates {(1,-145.4) (2,-318.4) (3,-313.4) (4,-307.4) (5,-300.9)};
+          \addlegendentry{cumulé}
+          \node[font=\tiny,anchor=north] at (axis cs:5,-312) {−301};
         \end{axis}
       \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{pcompact}\centering\footnotesize
+    Les deux premières années coûtent 318\,k€. Dès 2029 le résultat devient positif, mais il reste faible (+5 à +7\,k€ par an)~;
+    pas d'impôt sur les sociétés, grâce au report des pertes.
+  \end{pcompact}
+  \srcnote{Prévisionnel FISY, comptes de résultats (k€, hypothèses de travail). Années 4 et 5 identiques à l'année 3 pour les ventes. Source~: \cite{fisy}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% les charges
+%---------------------------------------------------------------------------
+\begin{frame}{Les charges~: d'abord les kits, puis les salaires}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[xbar stacked,width=7.5cm,height=4.4cm,bar width=0.45cm,xmin=0,xmax=1400,
+            ytick={1,2,3},yticklabels={2027,2028,2029 à 2031},y dir=reverse,enlarge y limits=0.28,
+            xtick={0,200,400,600,800,1000,1200},tick label style={font=\scriptsize},
+            xticklabel style={/pgf/number format/1000 sep={\,}},
+            xlabel={k€},xlabel style={font=\scriptsize,at={(1,0)},anchor=north east},
+            axis x line*=bottom,axis y line*=left,clip=false,
+            legend style={font=\tiny,draw=none,fill=none,at={(0.5,1.03)},anchor=south,legend columns=2}]
+          \addplot[fill=insarouge,draw=none] coordinates {(66.7,1) (266.6,2) (733.3,3)};
+          \addplot[fill=insaorange,draw=none] coordinates {(99.0,1) (182.0,2) (278.0,3)};
+          \addplot[fill=insagris,draw=none] coordinates {(120.1,1) (180.2,2) (240.2,3)};
+          \addplot[fill=insarose,draw=insarouge,thin] coordinates {(4.7,1) (4.2,2) (8.5,3)};
+          \legend{Achats (kits),Charges externes,Salaires et charges,Impôts et amortissements}
+          % chiffre d'affaires de l'année (trait noir) et total des charges
+          \draw[black,very thick] (axis cs:115,0.62) -- (axis cs:115,1.38);
+          \draw[black,very thick] (axis cs:460,1.62) -- (axis cs:460,2.38);
+          \draw[black,very thick] (axis cs:1265,2.62) -- (axis cs:1265,3.38);
+          \node[font=\tiny,anchor=west] at (axis cs:300,1) {charges 290 · CA 115};
+          \node[font=\tiny,anchor=west] at (axis cs:643,2) {charges 633 · CA 460};
+          \node[font=\tiny,anchor=south east] at (axis cs:1265,2.62) {charges 1\,260 · CA 1\,265};
+        \end{axis}
+      \end{tikzpicture}
+      {\tiny\color{insagris}Trait noir~: chiffre d'affaires HT de l'année.\par}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{encadre}{Charges externes de 2029~: 278\,k€}
+        \footnotesize\renewcommand{\arraystretch}{0.95}
+        \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+          Marketing et communauté     & 135\,k€ \\
+          Vente, SAV, logistique (4\,€/kit) & 88\,k€ \\
+          Locaux et atelier           & 32\,k€ \\
+          Honoraires, assurances      & 9\,k€ \\
+          Déplacements, informatique  & 8\,k€ \\
+          Téléphone, banque, divers   & 6\,k€ \\
+        \end{tabularx}
+      \end{encadre}
+    \end{column}
+  \end{columns}
+  \vspace{0.08cm}
+  \begin{pcompact}\centering\footnotesize
+    En 2029, sur 100\,€ de chiffre d'affaires~: 58\,€ de kits, 22\,€ de charges externes, 19\,€ de salaires, moins d'1\,€ d'impôts et
+    d'amortissements~: il reste 0,40\,€. Le marketing est le premier poste qu'on peut réduire.
+  \end{pcompact}
+  \srcnote{Prévisionnel FISY (k€). Achats~: 33,33\,€ par kit vendu, dont 1 kit offert pour 10. Salaires~: 2, 3 puis 4 développeurs, aucun salaire de fondateur. Source~: \cite{fisy}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% les fonds à lever
+%---------------------------------------------------------------------------
+\begin{frame}{Fonds à lever~: 500\,k€ avant mai 2027}
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      {\sffamily\bfseries\footnotesize\color{insarouge}D'où vient l'argent (pistes à valider)\par}\vspace{2pt}
+      \footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+      \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+        \rowcolor{insarose}\textcolor{insarouge}{\bfseries Source} & \textcolor{insarouge}{\bfseries k€} & \textcolor{insarouge}{\bfseries Quand} \\
+        Capital des fondateurs              & 10  & janv. 2027 \\
+        Prêts d'honneur (compte courant)    & 40  & janv. 2027 \\
+        Bourse French Tech (subvention)     & 30  & févr. 2027 \\
+        Levée auprès d'investisseurs        & 420 & mai 2027 \\
+        \rowcolor{insabeige}\bfseries Total & \bfseries 500 & \\
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\sffamily\bfseries\footnotesize\color{insarouge}Ce qu'il finance (2027 à 2029)\par}\vspace{2pt}
+      \footnotesize\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+        \rowcolor{insarose}\textcolor{insarouge}{\bfseries Besoin} & \textcolor{insarouge}{\bfseries k€} \\
+        Pertes de 2027 et 2028 (avant bourse, hors amortissements) & 343 \\
+        Stock de kits et TVA à avancer      & 94 \\
+        Investissements                     & 12 \\
+        \rowcolor{insabeige}\bfseries Total des besoins & \bfseries 449 \\
+        Reste en caisse fin 2029 (+8\,k€ dégagés en 2029) & 59 \\
+      \end{tabularx}
     \end{column}
   \end{columns}
   \vspace{0.15cm}
   \begin{columns}[T]
     \begin{column}{0.325\textwidth}
-      \begin{carte}[height=1.75cm,valign=top]
-        \raggedright\gros{≈ 21\,300 kits}\\[1pt]
-        {\footnotesize par an~: le point mort, avec les charges fixes de l'année 3.}
+      \begin{carte}[height=1.65cm,valign=top]
+        \raggedright\gros{+50\,k€}\\[1pt]
+        {\footnotesize par rapport aux 450\,k€ estimés~: tests CE, investissements, taxes, TVA, réserve.}
       \end{carte}
     \end{column}
     \begin{column}{0.325\textwidth}
-      \begin{carte}[height=1.75cm,valign=top]
-        \raggedright\gros{≈ 450\,k€}\\[1pt]
-        {\footnotesize à financer~: 328\,k€ de pertes, 100\,k€ de stock, une marge.}
+      \begin{carte}[height=1.65cm,valign=top]
+        \raggedright\gros{0 emprunt}\\[1pt]
+        {\footnotesize moins de 10\,k€ dégagés par an~: trop peu pour rembourser une banque.}
       \end{carte}
     \end{column}
     \begin{column}{0.325\textwidth}
-      \begin{carte}[height=1.75cm,valign=top]
-        \raggedright\gros{−127\,k€}\\[1pt]
-        {\footnotesize résultat de l'année 3 si seuls 15\,000 kits sont vendus.}
+      \begin{carte}[height=1.65cm,valign=top]
+        \raggedright\gros{Mai 2027}\\[1pt]
+        {\footnotesize sans la levée, la trésorerie devient négative ce mois-là.}
       \end{carte}
     \end{column}
   \end{columns}
-  \srcnote{Scénario de référence, hypothèses à valider~: aucun salaire fondateur, aucune aide publique. Part de marché visée~: voir la partie Marché cible.}
+  \srcnote{Prévisionnel FISY, plan de financement et trésorerie. Aucun financement n'est obtenu à ce jour. Sources~: \cite{fisy,bourse_ft,mk_kickstarter_tech}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% la trésorerie mois par mois
+%---------------------------------------------------------------------------
+\begin{frame}{Trésorerie mois par mois~: jamais négative}
+  \begin{columns}[T]
+    \begin{column}{0.66\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=8.9cm,height=5.3cm,xmin=0.5,xmax=60.5,ymin=0,ymax=460,
+            xtick={1,13,25,37,49},xticklabels={janv. 2027,janv. 2028,janv. 2029,janv. 2030,janv. 2031},
+            ytick={0,100,200,300,400},tick label style={font=\scriptsize},
+            ylabel={k€, fin de mois},ylabel style={font=\scriptsize},
+            axis x line=bottom,axis y line=left,grid=major,grid style={insagris!25,thin},clip=false]
+          \addplot[insarouge,very thick,mark=none] coordinates {
+            (1,28.7) (2,44.6) (3,29.6) (4,14.6) (5,418.2) (6,403.5) (7,375.9) (8,331.8) (9,320.8) (10,309.8) (11,304.0) (12,306.1)
+            (13,244.7) (14,224.6) (15,206.0) (16,189.6) (17,175.6) (18,164.1) (19,154.3) (20,142.4) (21,127.6) (22,113.1) (23,101.9) (24,98.6)
+            (25,36.3) (26,26.1) (27,23.7) (28,25.2) (29,31.2) (30,41.5) (31,53.7) (32,57.4) (33,51.9) (34,45.4) (35,44.7) (36,59.1)
+            (37,44.2) (38,33.8) (39,31.3) (40,32.8) (41,38.8) (42,49.2) (43,61.3) (44,65.1) (45,59.5) (46,53.0) (47,52.3) (48,66.7)
+            (49,51.8) (50,41.4) (51,38.9) (52,40.4) (53,46.4) (54,56.8) (55,68.9) (56,72.7) (57,67.1) (58,60.6) (59,60.0) (60,74.3)};
+          \node[num] at (axis cs:4,14.6) {1};
+          \node[num] at (axis cs:5,418.2) {2};
+          \node[num] at (axis cs:27,23.7) {3};
+          \node[num] at (axis cs:60,74.3) {4};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \footnotesize\raggedright
+      \begin{tikzpicture}[baseline]\node[num] {1};\end{tikzpicture}~\textbf{Avril 2027~: 15\,k€.} Point bas avant la levée.\par\vspace{5pt}
+      \begin{tikzpicture}[baseline]\node[num] {2};\end{tikzpicture}~\textbf{Mai 2027~: +420\,k€} des investisseurs.\par\vspace{5pt}
+      \begin{tikzpicture}[baseline]\node[num] {3};\end{tikzpicture}~\textbf{Mars 2029~: 24\,k€.} Le stock passe à 100\,k€ et les ventes d'hiver sont faibles.\par\vspace{5pt}
+      \begin{tikzpicture}[baseline]\node[num] {4};\end{tikzpicture}~\textbf{Fin 2031~: 74\,k€.} L'activité dégage un peu de trésorerie, avec des creux chaque hiver.\par
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \begin{pcompact}\centering\footnotesize
+    Les points bas restent faibles (15 et 24\,k€)~: un retard de ventes ou de levée suffit à passer sous zéro.
+  \end{pcompact}
+  \srcnote{Prévisionnel FISY, trésorerie en fin de mois (k€). Ventes saisonnières~: pics de mai à août et en décembre (hypothèse). Source~: \cite{fisy}}
+\end{frame}
+
+%---------------------------------------------------------------------------
+% ce que dit le prévisionnel
+%---------------------------------------------------------------------------
+\begin{frame}{Ce que dit le prévisionnel}
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{encadre}{Quand devient-on positif~?}
+        \begin{puces}
+          \item \textbf{Résultat annuel~:} positif dès l'année 3 (2029).
+          \item \textbf{Trésorerie~:} toujours positive, sans autre apport après mai 2027.
+          \item \textbf{Pertes cumulées~:} 301\,k€ fin 2031, soit plus de 40 ans pour les rattraper au rythme de 2031.
+          \item \textbf{Les effacer en 5 ans~:} ≈ 27\,000 kits par an dès 2029.
+        \end{puces}
+      \end{encadre}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{encadre}{Ce qui fait bouger le résultat}
+        \begin{puces}
+          \item \textbf{15\,000 kits par an~:} −135\,k€ par an, trésorerie négative dès mars 2029.
+          \item \textbf{±1\,000 kits~:} ±20\,k€ par an.
+          \item \textbf{Offre Solo à 79\,€~:} +188\,k€ en année~3 (Enjeu~2).
+          \item \textbf{Salaire de fondateur} (30\,000\,€ brut)~: −43\,k€ par an.
+        \end{puces}
+      \end{encadre}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{pointcle}\centering\footnotesize
+    À 22\,000 kits par an, FreeWave paie ses charges, mais ni ses fondateurs ni ses investisseurs. Avant de lever,
+    l'enquête doit confirmer un volume ou un prix plus élevé~; sinon, réduire d'abord le marketing.
+  \end{pointcle}
+  \srcnote{Sensibilités recalculées avec le prévisionnel FISY (volumes) ou avec ses hypothèses (prix, salaire~: 30\,000\,€ × 1,43 de charges patronales). Source~: \cite{fisy}}
 \end{frame}
